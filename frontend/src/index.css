@@ -1,25 +1,18 @@
 :root {
-  /* Design Tokens from LearningPlatform */
-  --bg-primary: #121212;
-  --bg-secondary: #1e1e1e;
-  --bg-tertiary: rgba(255, 255, 255, 0.15);
-  
-  --text-primary: #FFFFFF;
-  --text-secondary: rgba(255, 255, 255, 0.75);
-  --text-tertiary: rgba(255, 255, 255, 0.5);
-  
-  /* Primary Action Highlight */
-  --brand-cyan: #24E0D9;
-  --brand-cyan-muted: rgba(36, 224, 217, 0.1);
-  --brand-cyan-glow: 0 0 16px rgba(36, 224, 217, 0.45);
-  
-  /* Modern Interface Typography Scale */
+  --bg-primary: #0a1018;
+  --bg-secondary: #111a25;
+  --bg-tertiary: #1a2634;
+  --text-primary: #f1f5f9;
+  --text-secondary: #a4b2c2;
+  --text-tertiary: #718197;
+  --brand-cyan: #55dfc2;
+  --brand-cyan-muted: rgba(85, 223, 194, 0.1);
+  --brand-cyan-glow: 0 0 24px rgba(85, 223, 194, 0.2);
   --font-family-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-family-mono: 'JetBrains Mono', monospace;
-  
-  --border-radius-sm: 4px;
-  --border-radius-md: 6px;
-  --border-radius-lg: 8px;
+  --border-radius-sm: 6px;
+  --border-radius-md: 10px;
+  --border-radius-lg: 14px;
 }
 
 * {
@@ -32,7 +25,179 @@ body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
   font-family: var(--font-family-sans);
-  min-height: 100vh;
+  min-width: 320px;
+  min-height: 100%;
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+}
+
+button,
+select,
+textarea {
+  font: inherit;
+}
+
+button:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--brand-cyan);
+  outline-offset: 2px;
+}
+
+.app-shell {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 22px clamp(16px, 3vw, 42px) 28px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 12% -10%, rgba(52, 125, 137, 0.2), transparent 34%),
+    radial-gradient(ellipse at 100% 100%, rgba(25, 82, 91, 0.12), transparent 36%),
+    var(--bg-primary);
+}
+
+.app-header {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  width: min(100%, 1680px);
+  margin: 0 auto;
+}
+
+.app-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+}
+
+.app-brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  color: #071613;
+  font-size: 17px;
+  background: linear-gradient(145deg, #72f0d2, #36c5ac);
+  border: 1px solid rgba(146, 255, 227, 0.45);
+  border-radius: 13px;
+  box-shadow: 0 8px 24px rgba(42, 206, 175, 0.16);
+}
+
+.app-brand-copy {
+  min-width: 0;
+}
+
+.app-eyebrow {
+  margin: 0 0 3px;
+  color: #7fdcc6;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.app-brand h1 {
+  margin: 0;
+  color: #f2f6fa;
+  font-size: clamp(17px, 1.6vw, 21px);
+  font-weight: 650;
+  letter-spacing: -0.5px;
+}
+
+.app-brand h1 span {
+  color: #94a3b5;
+  font-weight: 450;
+}
+
+.app-header-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: #8190a3;
+  font-size: 11px;
+}
+
+.app-local-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 11px;
+  color: #c1d0dd;
+  background: rgba(19, 31, 43, 0.74);
+  border: 1px solid rgba(143, 166, 187, 0.14);
+  border-radius: 999px;
+}
+
+.app-status-dot {
+  width: 7px;
+  height: 7px;
+  background: #64d9a8;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(100, 217, 168, 0.45);
+}
+
+.app-shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.app-shortcut kbd {
+  padding: 3px 6px;
+  color: #aab8c7;
+  font-family: var(--font-family-sans);
+  font-size: 10px;
+  background: #131d28;
+  border: 1px solid rgba(143, 166, 187, 0.17);
+  border-radius: 5px;
+}
+
+.app-shortcut > span:last-child {
+  margin-left: 3px;
+}
+
+@media (max-width: 700px) {
+  .app-shell {
+    gap: 14px;
+    height: auto;
+    min-height: 100%;
+    padding: 16px 12px 20px;
+    overflow: auto;
+  }
+
+  .app-header-meta {
+    gap: 0;
+  }
+
+  .app-shortcut {
+    display: none;
+  }
+}
+
+@media (max-width: 420px) {
+  .app-brand-mark {
+    width: 38px;
+    height: 38px;
+  }
+
+  .app-local-badge {
+    padding: 6px 8px;
+    font-size: 10px;
+  }
 }

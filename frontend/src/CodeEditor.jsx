@@ -525,19 +525,20 @@ export default function CodeEditor() {
             </select>
           </div>
 
-          <button className="ce-action-btn" onClick={handleCopyCode} title="Copy code">
+          <button className="ce-action-btn" onClick={handleCopyCode} title="Copy code" aria-label="Copy code">
             <i className={`fa-solid ${copyFeedback ? 'fa-check' : 'fa-copy'}`}></i>
-            {copyFeedback ? 'Copied' : 'Copy code'}
+            <span className="ce-action-label">{copyFeedback ? 'Copied' : 'Copy code'}</span>
           </button>
-          <button className="ce-action-btn" onClick={handleResetCode} title="Reset to default">
+          <button className="ce-action-btn" onClick={handleResetCode} title="Reset to default" aria-label="Reset code to default">
             <i className="fa-solid fa-rotate-left"></i>
-            Reset
+            <span className="ce-action-label">Reset</span>
           </button>
           <button
             className="ce-run-btn"
             id="ce-run-btn"
             onClick={handleRunCode}
             disabled={output?.type === 'pending'}
+            title="Run code (Ctrl+Enter)"
           >
             {output?.type === 'pending' ? (
               <>
@@ -555,7 +556,7 @@ export default function CodeEditor() {
       </div>
 
       {/* ── Workspace ── */}
-      <div className="ce-workspace" style={{ gridTemplateColumns: `1fr 8px ${panelWidth}px` }}>
+      <div className="ce-workspace" style={{ '--console-width': `${panelWidth}px` }}>
         <div className="ce-editor-pane">
           <Editor
             height="100%"
@@ -590,7 +591,7 @@ export default function CodeEditor() {
           />
         </div>
 
-        <div className="ce-workspace-splitter" onMouseDown={handleWorkspaceResizeStart}></div>
+        <div className="ce-workspace-splitter" onMouseDown={handleWorkspaceResizeStart} title="Drag to resize panels"></div>
 
         <div className="ce-output-pane">
           <div className="ce-console-header-container">
@@ -667,7 +668,7 @@ export default function CodeEditor() {
             )}
           </div>
 
-          <div className="ce-console-splitter" onMouseDown={handleConsoleResizeStart}></div>
+          <div className="ce-console-splitter" onMouseDown={handleConsoleResizeStart} title="Drag to resize console panels"></div>
 
           <div
             className={`ce-terminal-stdin-wrapper ${isResized ? 'resized' : ''}`}
